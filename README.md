@@ -4,8 +4,6 @@ HyperOS Assistant Switcher · Magisk / SukiSU 模块
 
 将 HyperOS 的**长按电源键 AI 入口**切换为 Android 系统默认数字助理。适用于 Magisk / SukiSU 模块管理器，使用标准 `action.sh` 提供一键切换。
 
-模块仅管理入口。请自行在系统中选择默认数字助理，例如 Gemini、ChatGPT 或其他支持 Android 数字助理角色的应用。
-
 ## 原理与适用范围
 
 使用以下两项设置，除此之外不修改系统设置：
@@ -15,8 +13,7 @@ HyperOS Assistant Switcher · Magisk / SukiSU 模块
 | 系统默认数字助理 | `launch_google_search` | `0` |
 | 超级小爱 | 删除此键 | `1` |
 
-在HyperOS3的小米13上经过测试
-
+此方法在小米13 HyperOS3上测试可用，可正常呼出ChatGPT。
 ## 一键切换
 
 安装后点击模块操作按钮
@@ -28,6 +25,9 @@ HyperOS 助理切换
 切换成功：系统默认数字助理（两项设置已读回验证）
 请在系统“默认应用 / 数字助理应用”中选择助理，然后长按电源键测试。
 ```
+   
+## 可能的问题。 
+如果仍然不能呼出对应ai，请先检查ai软件是否有后台弹出窗口的权限。
 
 ## CLI
 
