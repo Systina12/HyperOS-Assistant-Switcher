@@ -16,24 +16,21 @@ HyperOS Assistant Switcher · Magisk / SukiSU 模块
 此方法在小米13 HyperOS3上测试可用，可正常呼出ChatGPT。
 ## 一键切换
 
-安装后点击模块操作按钮
+在系统设置里选好默认数字助理。安装模块并按管理器提示重启后，点击模块的「操作」按钮，在超级小爱与系统默认数字助理之间切换。
 
 ```text
 HyperOS 助理切换
 --------------------------
 当前入口：超级小爱
-切换成功：系统默认数字助理（两项设置已读回验证）
-请在系统“默认应用 / 数字助理应用”中选择助理，然后长按电源键测试。
+切换成功：系统默认数字助理
 ```
-   
-## 可能的问题。 
-如果仍然不能呼出对应ai，请先检查ai软件是否有后台弹出窗口的权限。
+
+如果仍然无法唤起对应助理，请检查该应用的后台弹出窗口权限。
 
 ## CLI
 
-在手机终端执行；电脑也可先进入 `adb shell` 再执行：
+在手机终端或 `adb shell` 中执行。
 
-命令示例：
 ```sh
 su
 sh /data/adb/modules/hyperos_assistant_switcher/control.sh status
@@ -43,17 +40,12 @@ sh /data/adb/modules/hyperos_assistant_switcher/control.sh set xiaoai
 sh /data/adb/modules/hyperos_assistant_switcher/control.sh reapply
 ```
 
-## 禁用、恢复和卸载
+## 恢复
 
-**仅禁用模块不会撤销已写入的系统设置** 可以先 Action 切回超级小爱，再禁用
-
-也可以选用cli恢复安装模块前的设置。
+手动恢复首次切换前的设置并禁用模块。
 
 ```sh
 sh /data/adb/modules/hyperos_assistant_switcher/control.sh restore
 ```
-恢复后会自动禁用模块。
 
-
-
-
+卸载时也会尝试恢复首次切换前的设置。

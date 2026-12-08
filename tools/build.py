@@ -17,10 +17,8 @@ MODULE_FILES = (
     "action.sh",
     "control.sh",
     "common.sh",
-    "service.sh",
     "customize.sh",
     "uninstall.sh",
-    "restore.sh",
 )
 DOCUMENTS = ("README.md", "LICENSE")
 
