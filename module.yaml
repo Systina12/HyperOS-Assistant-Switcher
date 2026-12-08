@@ -1,0 +1,14 @@
+schemaVersion: 1
+id: hyperos_assistant_switcher
+name: HyperOS 助理切换
+summary: 点击操作按钮，让HyperOS的电源键唤起系统默认数字助理而不是超级小爱。
+description: README.md
+license: MIT
+homepage: https://github.com/Systina12/HyperOS-Assistant-Switcher
+support: https://github.com/Systina12/HyperOS-Assistant-Switcher/issues
+tags: [hyperos, assistant, system]
+authors:
+  - name: Systina12
+    url: https://github.com/Systina12
+release:
+  assetPattern: "HyperOS-Assistant-Switcher-*.zip"
