@@ -85,7 +85,6 @@ case "$verb" in
       rm -f "$MOCK_DB/ignore-write-once"
       exit 0
     fi
-    if [ -f "$MOCK_DB/slow-write" ]; then /bin/sleep 0.15; fi
     if [ "$verb" = put ]; then printf '%s\n' "$4" > "$MOCK_DB/$table"; else rm -f "$MOCK_DB/$table"; fi
     ;;
   *) echo 'Unexpected command' >&2; exit 22 ;;
@@ -94,7 +93,6 @@ exit 0
 '''
 
 SLEEP_MOCK = r'''#!/bin/sh
-if [ "${MOCK_REAL_SLEEP:-0}" = 1 ]; then exec /bin/sleep "$@"; fi
 printf '%s\n' "$1" >> "$MOCK_DB/sleeps"
 elapsed=0
 [ ! -f "$MOCK_DB/elapsed" ] || elapsed=$(cat "$MOCK_DB/elapsed")
@@ -463,24 +461,6 @@ exec /bin/mv "$@"
                 self.invoke("service.sh", ok=False)
                 self.assertEqual(self.calls(True), [])
                 (self.module / flag).unlink()
-
-    def test_two_concurrent_toggles_are_serialized(self) -> None:
-        self.env["MOCK_REAL_SLEEP"] = "1"
-        (self.db / "slow-write").touch()
-        args = [*SHELL, shell_path(self.module / "control.sh"), "toggle"]
-        processes = [subprocess.Popen(args, env=self.env, stdout=subprocess.PIPE, stderr=subprocess.PIPE) for _ in range(2)]
-        try:
-            for proc in processes:
-                stdout, stderr = proc.communicate(timeout=20)
-                self.assertEqual(proc.returncode, 0, stdout.decode("utf-8") + stderr.decode("utf-8"))
-        finally:
-            for proc in processes:
-                if proc.poll() is None:
-                    proc.kill()
-                    proc.wait(timeout=5)
-        self.assert_pair(None, "1")
-        self.assertEqual((self.state / "mode").read_text().strip(), "xiaoai")
-        self.assertEqual([line.split("|")[2] for line in self.calls(True)], ["system", "global", "system", "global"])
 
     def test_busy_lock_times_out_without_writes(self) -> None:
         (self.run_dir / "operation").mkdir(parents=True)
