@@ -16,6 +16,7 @@ MODULE_FILES = (
     "skip_mount",
     "action.sh",
     "control.sh",
+    "service.sh",
     "common.sh",
     "customize.sh",
     "uninstall.sh",

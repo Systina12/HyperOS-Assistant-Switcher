@@ -20,6 +20,7 @@ esac
 
 if [ "$command" = restore ]; then
   if has_restore_original && touch "$MODDIR/disable"; then
+    if has_read_settings; then has_update_description "$(has_current_mode)"; fi
     printf '%s\n' '已恢复首次切换前的设置，并禁用模块。'
     exit 0
   fi
@@ -54,8 +55,10 @@ case "$command" in
     ;;
 esac
 if has_apply "$next"; then
+  has_update_description "$next"
   printf '切换成功：%s\n' "$(has_label "$next")"
   exit 0
 fi
+if has_read_settings; then has_update_description "$(has_current_mode)"; fi
 printf '%s\n' '[失败] 未能应用电源键设置。' >&2
 exit 1

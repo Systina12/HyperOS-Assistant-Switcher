@@ -8,7 +8,7 @@ rm -f "$HAS_STATE_DIR/uninstalling" "$HAS_RESTORE_HOOK" \
   "$HAS_STATE_DIR/restore.sh" "$HAS_STATE_DIR/common.sh" "$HAS_STATE_DIR/guard"
 
 set_perm_recursive "$MODPATH" 0 0 0755 0644
-for script in action.sh control.sh uninstall.sh; do
+for script in action.sh control.sh service.sh uninstall.sh; do
   set_perm "$MODPATH/$script" 0 0 0755
 done
 

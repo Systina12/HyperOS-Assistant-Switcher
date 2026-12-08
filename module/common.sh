@@ -51,6 +51,17 @@ has_store() {
   return 1
 }
 
+has_update_description() (
+  umask 022
+  label=$(has_label "$1")
+  module_prop="$MODDIR/module.prop"
+  updated=$(sed "/^description=/ {
+    s/ \[当前状态：[^]]*\]$//
+    s/$/ [当前状态：$label]/
+  }" "$module_prop") || exit 1
+  has_store "$module_prop" "$updated"
+)
+
 has_setting_present() {
   if [ "$3" != null ]; then
     printf 1
