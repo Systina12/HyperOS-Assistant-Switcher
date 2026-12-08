@@ -1,5 +1,4 @@
 #!/system/bin/sh
-[ "$BOOTMODE" = true ] || abort '请在 Magisk / SukiSU 管理器中安装。'
 
 # Upgrades may still have a hook and worker left by an older release.
 HAS_STATE_DIR=${HAS_STATE_DIR:-/data/adb/hyperos_assistant_switcher}

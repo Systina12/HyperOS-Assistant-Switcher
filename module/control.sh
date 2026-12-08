@@ -54,11 +54,19 @@ case "$command" in
     esac
     ;;
 esac
-if has_apply "$next"; then
-  has_update_description "$next"
-  printf '切换成功：%s\n' "$(has_label "$next")"
-  exit 0
-fi
+has_apply "$next"
+case "$?" in
+  0)
+    has_update_description "$next"
+    printf '切换成功：%s\n' "$(has_label "$next")"
+    exit 0
+    ;;
+  2)
+    has_update_description unreadable
+    printf '%s\n' '设置已写入，状态读取失败。'
+    exit 0
+    ;;
+esac
 if has_read_settings; then has_update_description "$(has_current_mode)"; fi
 printf '%s\n' '[失败] 未能应用电源键设置。' >&2
 exit 1

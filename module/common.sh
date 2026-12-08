@@ -37,6 +37,7 @@ has_label() {
   case "$1" in
     assistant) printf '%s' '系统默认数字助理' ;;
     xiaoai) printf '%s' '超级小爱' ;;
+    unreadable) printf '%s' '读取失败' ;;
     *) printf '%s' '自定义设置' ;;
   esac
 }
@@ -107,12 +108,19 @@ has_restore_read_value() {
   fi
 }
 
+has_save_mode() {
+  has_store "$HAS_STATE_DIR/mode" "$1" ||
+    printf '%s\n' '提示：开机偏好保存失败。' >&2
+}
+
 has_apply() {
   umask 077
-  mkdir -p "$HAS_STATE_DIR" && has_save_original || return 1
+  if ! mkdir -p "$HAS_STATE_DIR" || ! has_save_original; then
+    printf '%s\n' '提示：本次原值未备份。' >&2
+  fi
   if [ "$(has_current_mode)" = "$1" ]; then
-    has_store "$HAS_STATE_DIR/mode" "$1"
-    return $?
+    has_save_mode "$1"
+    return 0
   fi
 
   previous_system=$HAS_SYSTEM_VALUE
@@ -122,9 +130,16 @@ has_apply() {
     assistant) set -- 1 launch_google_search 1 0 ;;
     xiaoai) set -- 0 '' 1 1 ;;
   esac
-  if has_write_pair "$@" && has_read_settings && [ "$(has_current_mode)" = "$next_mode" ] &&
-    has_store "$HAS_STATE_DIR/mode" "$next_mode"; then
-    return 0
+  if has_write_pair "$@"; then
+    if ! has_read_settings; then
+      has_save_mode "$next_mode"
+      # Both writes succeeded. The caller can report that readback failed.
+      return 2
+    fi
+    if [ "$(has_current_mode)" = "$next_mode" ]; then
+      has_save_mode "$next_mode"
+      return 0
+    fi
   fi
 
   has_restore_read_value system long_press_power_key "$previous_system"
