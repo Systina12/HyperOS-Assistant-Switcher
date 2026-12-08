@@ -59,6 +59,9 @@ case "$?" in
   0)
     has_update_description "$next"
     printf '切换成功：%s\n' "$(has_label "$next")"
+    if [ "${HAS_FROM_ACTION:-}" = 1 ]; then
+      printf '%s\n' '切换已生效，不需要重启。'
+    fi
     exit 0
     ;;
   2)

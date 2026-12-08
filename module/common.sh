@@ -110,14 +110,12 @@ has_restore_read_value() {
 
 has_save_mode() {
   has_store "$HAS_STATE_DIR/mode" "$1" ||
-    printf '%s\n' '提示：开机偏好保存失败。' >&2
+    printf '%s\n' '提示：开机偏好保存失败，可能导致重启后被还原。' >&2
 }
 
 has_apply() {
   umask 077
-  if ! mkdir -p "$HAS_STATE_DIR" || ! has_save_original; then
-    printf '%s\n' '提示：本次原值未备份。' >&2
-  fi
+  { mkdir -p "$HAS_STATE_DIR" && has_save_original; } 2>/dev/null || :
   if [ "$(has_current_mode)" = "$1" ]; then
     has_save_mode "$1"
     return 0

@@ -11,4 +11,4 @@ for script in action.sh control.sh service.sh uninstall.sh; do
   set_perm "$MODPATH/$script" 0 0 0755
 done
 
-ui_print '安装后点击模块操作按钮切换长按电源键的入口。'
+ui_print '安装后点击模块操作按钮切换长按电源键唤起的AI。'
