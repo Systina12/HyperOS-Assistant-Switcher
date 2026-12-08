@@ -22,7 +22,7 @@ MODULE_FILES = (
     "uninstall.sh",
     "restore.sh",
 )
-DOCUMENTS = ("README.md", "LICENSE", "docs/TESTING.md", "docs/ARCHITECTURE.md")
+DOCUMENTS = ("README.md", "LICENSE")
 
 
 def build(output: Path) -> Path:
