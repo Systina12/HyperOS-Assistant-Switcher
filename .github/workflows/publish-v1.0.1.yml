@@ -1,0 +1,38 @@
+name: Publish HyperOS Assistant Switcher v1.0.1
+
+on:
+  push:
+    branches: [release/v1.0.1]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_COMMIT: 0781318e20890530b83ffe38cca3885b90fcf3d3
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: 0781318e20890530b83ffe38cca3885b90fcf3d3
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Build release package
+        run: python tools/build.py
+      - name: Publish release
+        run: |
+          cat > release-notes.md <<'NOTES'
+          - 模块卡片显示当前长按电源键入口。
+          - 开机完成后校验一次，按保存的选择恢复。
+          - 优化安装和切换提示。切换成功后立即生效。
+          - 精简守护、恢复和安装流程。
+          NOTES
+          gh release create v1.0.1 \
+            dist/HyperOS-Assistant-Switcher-v1.0.1.zip \
+            dist/HyperOS-Assistant-Switcher-v1.0.1.zip.sha256 \
+            --repo "$GITHUB_REPOSITORY" --target "$RELEASE_COMMIT" \
+            --title "HyperOS 助理切换 v1.0.1" --notes-file release-notes.md
