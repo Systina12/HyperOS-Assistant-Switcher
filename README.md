@@ -13,7 +13,7 @@ HyperOS Assistant Switcher · Magisk / SukiSU 模块
 | 系统默认数字助理 | `launch_google_search` | `0` |
 | 超级小爱 | 删除此键 | `1` |
 
-此方法在小米13 HyperOS3上测试可用，可正常呼出ChatGPT。
+此方法在小米13 HyperOS3上测试可用，可正常唤起ChatGPT。
 ## 一键切换
 
 在系统设置里选好默认数字助理。安装模块并按管理器提示重启后，点击模块的「操作」按钮，在超级小爱与系统默认数字助理之间切换。
